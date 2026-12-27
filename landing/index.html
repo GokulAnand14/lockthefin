@@ -35,6 +35,7 @@
         margin: 0;
         padding: 0;
         min-height: 100%;
+        overflow-x: hidden;
         font-family: "Outfit", system-ui, -apple-system, sans-serif;
         color: var(--ink);
         background-color: var(--parchment);
@@ -43,22 +44,24 @@
       }
 
       .page {
+        width: 100%;
         max-width: 980px;
         margin: 0 auto;
-        padding: 40px 20px 44px;
+        padding: clamp(16px, 4vw, 40px) clamp(14px, 3.5vw, 24px) clamp(28px, 5vw, 44px);
       }
 
       /* Paper-cut Hero Stage matching uploaded illustration */
       .stage {
         position: relative;
+        width: 100%;
         overflow: hidden;
         background: var(--space);
-        min-height: 490px;
+        min-height: clamp(410px, 60vw, 500px);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 56px 24px 168px;
+        padding: clamp(68px, 10vw, 64px) clamp(16px, 4vw, 32px) clamp(128px, 21vw, 178px);
         box-shadow:
           0 28px 65px rgba(20, 29, 28, 0.34),
           0 6px 18px rgba(20, 29, 28, 0.18);
@@ -74,9 +77,9 @@
 
       .astronaut {
         position: absolute;
-        top: 66px;
-        left: 7%;
-        width: 108px;
+        top: clamp(16px, 6vw, 66px);
+        left: clamp(14px, 5.5vw, 7%);
+        width: clamp(56px, 11vw, 108px);
         height: auto;
         pointer-events: none;
         animation: floatSlow 6.5s ease-in-out infinite;
@@ -84,9 +87,9 @@
 
       .rocket-wrap {
         position: absolute;
-        top: 52px;
-        right: 7%;
-        width: 118px;
+        top: clamp(14px, 5vw, 52px);
+        right: clamp(14px, 5.5vw, 7%);
+        width: clamp(60px, 12vw, 118px);
         height: auto;
         pointer-events: none;
         animation: rocketDrift 5.5s ease-in-out infinite;
@@ -98,20 +101,21 @@
         right: 0;
         bottom: 0;
         width: 100%;
-        height: auto;
+        height: clamp(112px, 20vw, 185px);
         pointer-events: none;
       }
 
       .hero-content {
         position: relative;
         z-index: 3;
+        width: 100%;
         text-align: center;
         max-width: 600px;
       }
 
       .tagline {
         margin: 0 0 18px;
-        font-size: 16px;
+        font-size: clamp(13.5px, 2.2vw, 16px);
         font-weight: 400;
         letter-spacing: 0.02em;
         color: var(--cream);
@@ -122,7 +126,8 @@
         display: inline-flex;
         align-items: flex-start;
         justify-content: center;
-        gap: 14px;
+        max-width: 100%;
+        gap: clamp(5px, 1.8vw, 14px);
         font-variant-numeric: tabular-nums;
       }
 
@@ -130,11 +135,11 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        min-width: 74px;
+        min-width: clamp(44px, 10vw, 74px);
       }
 
       .digits {
-        font-size: clamp(40px, 6.4vw, 68px);
+        font-size: clamp(32px, 7.2vw, 68px);
         line-height: 1;
         font-weight: 400;
         letter-spacing: -0.02em;
@@ -142,33 +147,33 @@
       }
 
       .unit-label {
-        margin-top: 8px;
-        font-size: 10px;
+        margin-top: 7px;
+        font-size: clamp(8.5px, 1.4vw, 10px);
         font-weight: 500;
-        letter-spacing: 0.18em;
+        letter-spacing: 0.14em;
         color: var(--cream-soft);
         text-transform: uppercase;
       }
 
       .colon {
-        font-size: clamp(32px, 5vw, 54px);
+        font-size: clamp(24px, 5.5vw, 54px);
         line-height: 1;
         font-weight: 300;
         color: var(--cream);
         opacity: 0.72;
-        padding-top: 4px;
+        padding-top: 3px;
       }
 
       .sub {
-        margin: 22px auto 0;
+        margin: 20px auto 0;
         max-width: 440px;
-        font-size: 14px;
+        font-size: clamp(13px, 2vw, 14px);
         line-height: 1.55;
         color: var(--cream-soft);
       }
 
       .actions {
-        margin-top: 26px;
+        margin-top: 24px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -179,7 +184,9 @@
       .btn-primary {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 8px;
+        min-height: 44px;
         padding: 11px 22px;
         border-radius: 999px;
         background: var(--cream);
@@ -200,6 +207,8 @@
       .btn-secondary {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
+        min-height: 44px;
         padding: 10px 18px;
         border-radius: 999px;
         border: 1px solid rgba(239, 226, 196, 0.28);
@@ -293,28 +302,45 @@
 
       @media (max-width: 760px) {
         .stage {
-          padding: 44px 18px 140px;
-          min-height: 440px;
-        }
-        .astronaut {
-          width: 74px;
-          top: 22px;
-          left: 16px;
-        }
-        .rocket-wrap {
-          width: 80px;
-          top: 20px;
-          right: 16px;
-        }
-        .countdown {
-          gap: 8px;
-        }
-        .unit {
-          min-width: 52px;
+          padding-top: 86px;
+          padding-bottom: 134px;
         }
         .pillars {
           grid-template-columns: 1fr;
           gap: 16px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .stage {
+          padding-top: 82px;
+          padding-bottom: 122px;
+        }
+        .astronaut {
+          width: 48px;
+          top: 14px;
+          left: 14px;
+          opacity: 0.9;
+        }
+        .rocket-wrap {
+          width: 52px;
+          top: 12px;
+          right: 14px;
+          opacity: 0.9;
+        }
+        .actions {
+          flex-direction: column;
+          width: 100%;
+        }
+        .btn-primary,
+        .btn-secondary {
+          width: 100%;
+          max-width: 260px;
+        }
+        .footer {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
         }
       }
     </style>
@@ -462,7 +488,7 @@
         </div>
 
         <!-- Paper-cut Layered Clouds + Lunar Horizon -->
-        <svg class="horizon" viewBox="0 0 920 185" preserveAspectRatio="none" aria-hidden="true">
+        <svg class="horizon" viewBox="0 0 920 185" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
           <defs>
             <filter id="layerShadow" x="-10%" y="-20%" width="120%" height="150%">
               <feDropShadow dx="0" dy="-4" stdDeviation="6" flood-color="#090E0D" flood-opacity="0.45" />
